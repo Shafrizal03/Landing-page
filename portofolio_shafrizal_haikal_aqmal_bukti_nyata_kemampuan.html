@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shafrizal Haikal Aqmal | Bukti Nyata Kemampuan Teknik Elektro</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#0B1120',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle engineering grid pattern for Hero */
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+        /* Canvas styling */
+        #stereoCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification Container (No alert() used) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. NAVBAR STICKY -->
+    <header class="sticky top-0 z-40 bg-navy-950/90 backdrop-blur-md border-b border-slate-800/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Inisial -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white font-mono font-bold text-lg shadow-lg shadow-blue-600/25 group-hover:scale-105 transition-transform">
+                        SHA.
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="block text-white font-bold text-sm tracking-tight">Shafrizal Haikal Aqmal</span>
+                        <span class="block text-xs text-cyan-400 font-mono">EE &bull; Power &amp; Vision</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#bukti-nyata" class="hover:text-cyan-400 transition-colors py-2">Bukti Nyata</a>
+                    <a href="#keahlian-teknis" class="hover:text-cyan-400 transition-colors py-2">Keahlian Teknis</a>
+                    <a href="#rekam-jejak" class="hover:text-cyan-400 transition-colors py-2">Rekam Jejak</a>
+                    <a href="#kontak" class="hover:text-cyan-400 transition-colors py-2">Kontak</a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#kontak" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/30 transition-all active:scale-95">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Hubungi Saya</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-200 hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-2 pb-5 space-y-1">
+            <a href="#bukti-nyata" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Bukti Nyata Kemampuan</a>
+            <a href="#keahlian-teknis" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Keahlian Teknis</a>
+            <a href="#rekam-jejak" class="mobile-nav-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Rekam Jejak &amp; Pendidikan</a>
+            <a href="#kontak" class="mobile-nav-link block px-4 py-3 rounded-xl text-cyan-400 hover:bg-slate-800 font-medium">Kontak Langsung</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (FOKUS NILAI & KESIAPAN KERJA) -->
+    <section class="relative bg-navy-950 bg-grid-pattern text-white pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+        <!-- Ambient Glow Effects -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span>Siap Berkontribusi: Magang &amp; Entry-Level Engineering</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    Menjembatani <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-teal-300">Kelistrikan Industri</span> &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Otomasi Cerdas</span> dengan Bukti Nyata.
+                </h1>
+
+                <!-- Identity & Sub-headline -->
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-4 max-w-3xl">
+                    Saya <strong class="text-white font-semibold">Shafrizal Haikal Aqmal</strong>, Mahasiswa S1 Teknik Elektro di Universitas Negeri Surabaya (UNESA) yang berdomisili di Surabaya. Menggabungkan keahlian lapangan pada <span class="text-cyan-300 font-medium">instalasi tenaga 3-fasa, kontrol motor PLC, pemeliharaan HVAC &amp; backup power</span> dengan rekayasa <span class="text-cyan-300 font-medium">Stereo Vision 3D Object Tracking</span>.
+                </p>
+
+                <!-- Target Roles Pills -->
+                <div class="flex flex-wrap items-center gap-2 mb-8 text-xs font-mono text-slate-300">
+                    <span class="text-slate-400">Fokus Karier:</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700">Power System Engineering</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700">Industrial Electricity</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700">Instrumentation &amp; Control</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700">Automation / Vision Systems</span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-14">
+                    <a href="#bukti-nyata" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-600/30 transition-all">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Lihat Bukti Nyata &amp; Simulasi</span>
+                    </a>
+                    <a href="#kontak" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-100 font-semibold transition-all">
+                        <i class="fa-solid fa-address-card text-cyan-400"></i>
+                        <span>Jadwalkan Wawancara</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Metrics Proof Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <!-- Metric 1 -->
+                <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center">
+                            <i class="fa-solid fa-building-bolt text-lg"></i>
+                        </span>
+                        <span class="font-mono text-xs text-slate-400">LAPANGAN</span>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-1">6 Bulan</div>
+                    <p class="text-sm text-slate-400 leading-snug">Pengalaman Electrical Engineer di Hotel Santika Jemursari</p>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-certificate text-lg"></i>
+                        </span>
+                        <span class="font-mono text-xs text-amber-400">KOMPETENSI</span>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-1">Tersertifikasi</div>
+                    <p class="text-sm text-slate-400 leading-snug">Teknik Instalasi Tenaga Listrik (Penerangan 3-Fasa &amp; PLC)</p>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-award text-lg"></i>
+                        </span>
+                        <span class="font-mono text-xs text-emerald-400">AKADEMIK</span>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-1">Peringkat 1 &amp; 2</div>
+                    <p class="text-sm text-slate-400 leading-snug">Rank 1 Kelas &amp; Rank 2 Jurusan di SMKN 2 Surabaya</p>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-eye text-lg"></i>
+                        </span>
+                        <span class="font-mono text-xs text-cyan-400">COMPUTER VISION</span>
+                    </div>
+                    <div class="text-2xl font-bold text-white mb-1">Real-Time 3D</div>
+                    <p class="text-sm text-slate-400 leading-snug">Stereo Vision Tracking &amp; Triangulasi Optik dengan OpenCV</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECTION UTAMA: BUKTI NYATA KEMAMPUAN (PROOF OF CAPABILITIES) -->
+    <section id="bukti-nyata" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <div class="inline-flex items-center gap-2 text-blue-600 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Portfolio Berbasis Fakta &amp; Implementasi</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Bukti Nyata Kemampuan
+                </h2>
+                <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+                    Bukan sekadar daftar teori—berikut adalah studi kasus proyek rekayasa, rekam jejak operasional kelistrikan gedung, dan validasi kompetensi resmi.
+                </p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex flex-wrap gap-2" id="proof-filters" role="tablist">
+                <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition-all">
+                    Semua Bukti (3)
+                </button>
+                <button data-filter="vision" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    Machine Vision &amp; Otomasi
+                </button>
+                <button data-filter="electrical" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    Kelistrikan Industri &amp; Gedung
+                </button>
+                <button data-filter="certification" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">
+                    Sertifikasi &amp; Akademik
+                </button>
+            </div>
+        </div>
+
+        <!-- Proof Cards Container -->
+        <div class="space-y-8">
+
+            <!-- BUKTI #1: MACHINE VISION & 3D OBJECT TRACKING (DENGAN SIMULASI INTERAKTIF) -->
+            <article data-category="vision" class="proof-card bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Left Column: Technical Case Study -->
+                    <div class="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyan-700 border border-cyan-200 font-mono text-xs font-semibold">
+                                    BUKTI #01 &bull; PROYEK REKAYASA
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-xs">
+                                    OpenCV &bull; Stereo Vision
+                                </span>
+                            </div>
+
+                            <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
+                                Machine Vision &amp; 3D Object Tracking (Stereo Vision)
+                            </h3>
+
+                            <!-- Masalah & Solusi -->
+                            <div class="space-y-4 text-sm sm:text-base text-slate-600 mb-6">
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider font-mono mb-1 text-blue-600">
+                                        <i class="fa-solid fa-bullseye mr-1.5"></i>Masalah &amp; Solusi Rekayasa
+                                    </h4>
+                                    <p>
+                                        Kamera tunggal (monocular) kehilangan informasi kedalaman (depth). Saya merancang dan mengimplementasikan sistem <strong>stereo vision dua kamera</strong> menggunakan <strong>OpenCV</strong> untuk mendeteksi dan melacak koordinat objek 3D secara <em>real-time</em>.
+                                    </p>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider font-mono mb-1 text-cyan-600">
+                                        <i class="fa-solid fa-compass-drafting mr-1.5"></i>Bukti Teknis &amp; Algoritma
+                                    </h4>
+                                    <ul class="space-y-2 mt-2">
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-check-circle text-cyan-600 mt-1"></i>
+                                            <span><strong>Optical Triangulation:</strong> Menghitung disparitas piksel antara kamera kiri &amp; kanan untuk mengestimasi posisi spasial <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-800 font-mono text-xs">(X, Y, Z)</code> secara presisi.</span>
+                                        </li>
+                                        <li class="flex items-start gap-2.5">
+                                            <i class="fa-solid fa-check-circle text-cyan-600 mt-1"></i>
+                                            <span><strong>Dynamic Extrinsic Calibration:</strong> Kalibrasi ekstrinsik dinamis untuk menjaga akurasi geometri relatif antar-kamera terhadap pergeseran mekanis atau getaran.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tech Stack Tags -->
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 font-mono text-xs">Optical Triangulation</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 font-mono text-xs">Dynamic Extrinsic Calibration</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 font-mono text-xs">OpenCV Real-Time</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 font-mono text-xs">Epipolar Geometry</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Stereo Triangulation Simulation -->
+                    <div class="lg:col-span-6 bg-navy-950 p-5 sm:p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                                    Simulasi Interaktif Stereo Triangulation
+                                </span>
+                                <p class="text-xs text-slate-400 mt-0.5">Gerakkan kursor / sentuh area radar untuk menguji estimasi koordinat (X, Y, Z)</p>
+                            </div>
+                            <button id="toggle-auto-track" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-amber-300 border border-slate-700 transition">
+                                Mode: Auto-Track
+                            </button>
+                        </div>
+
+                        <!-- Interactive Canvas Wrapper -->
+                        <div class="relative w-full h-64 sm:h-72 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden shadow-inner">
+                            <canvas id="stereoCanvas" class="w-full h-full block"></canvas>
+                        </div>
+
+                        <!-- Live Telemetry Readout -->
+                        <div class="grid grid-cols-3 gap-2.5 mt-4 font-mono">
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase">Posisi Lateral (X)</span>
+                                <span id="readout-x" class="text-sm sm:text-base font-bold text-white">+0.00 cm</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase">Kedalaman (Z)</span>
+                                <span id="readout-z" class="text-sm sm:text-base font-bold text-cyan-400">120.0 cm</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase">Disparitas (d)</span>
+                                <span id="readout-disp" class="text-sm sm:text-base font-bold text-amber-400">42.5 px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BUKTI #2: PENGALAMAN LAPANGAN ELECTRICAL ENGINEER DI HOTEL SANTIKA JEMURSARI -->
+            <article data-category="electrical" class="proof-card bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 p-6 sm:p-8 lg:p-10">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-mono text-xs font-semibold">
+                                BUKTI #02 &bull; PENGALAMAN LAPANGAN
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-xs">
+                                Jan 2023 – Jun 2023 &bull; Surabaya
+                            </span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-slate-900">
+                            Electrical Engineer — Hotel Santika Jemursari
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base mt-1">
+                            Bertanggung jawab penuh atas keandalan kelistrikan operasional hotel berbintang dengan standar keselamatan tinggi dan respons darurat tanpa henti.
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-slate-900 text-white">
+                            <i class="fa-solid fa-bolt text-amber-400 text-xl"></i>
+                            <div>
+                                <div class="text-xs text-slate-400 font-mono">OPERASIONAL GEDUNG</div>
+                                <div class="text-sm font-bold">Zero Disruption Focus</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Pillars of Field Proof -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                    <!-- Pillar 1 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 transition">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Pemeliharaan Sistem Vital Gedung</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Melaksanakan inspeksi rutin, pemeliharaan preventif, dan perbaikan pada <strong>sistem pencahayaan, kontrol HVAC, serta sistem daya cadangan (backup power)</strong> guna menjamin kelancaran operasional gedung tanpa gangguan.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-200 transition">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Respons Cepat Gangguan Darurat</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Menangani <em>emergency power faults</em> dengan diagnosis teknis yang akurat dan tindakan korektif cepat di lapangan demi menjaga kenyamanan dan keselamatan tamu hotel.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Pengawasan Kontraktor &amp; Kepatuhan K3</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Berkoordinasi dengan kontraktor eksternal pada proyek perbaikan skala besar serta mengawasi pengerjaan agar memenuhi standar kualitas, keselamatan kerja (K3), dan regulasi kelistrikan yang berlaku.
+                        </p>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:border-cyan-200 transition">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-600/10 text-cyan-600 flex items-center justify-center mb-3">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 mb-1.5">Dokumentasi Teknis &amp; Komunikasi Lintas Divisi</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Mendokumentasikan <em>work orders</em> dan laporan inspeksi keselamatan secara sistematis, serta mengomunikasikan kendala teknis secara jelas kepada staf non-teknis.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BUKTI #3: VALIDASI KOMPETENSI & PRESTASI AKADEMIK -->
+            <article data-category="certification" class="proof-card bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 p-6 sm:p-8 lg:p-10">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-mono text-xs font-semibold">
+                        BUKTI #03 &bull; SERTIFIKASI &amp; VALIDASI AKADEMIK
+                    </span>
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">
+                    Sertifikat Kompetensi Nasional &amp; Keunggulan Akademik
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Sertifikasi Resmi -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-navy-950 to-slate-900 text-white border border-slate-800 relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 text-slate-800/50 text-8xl pointer-events-none">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="relative z-10">
+                            <span class="inline-block px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs font-semibold mb-3">
+                                SERTIFIKAT KOMPETENSI RESMI
+                            </span>
+                            <h4 class="text-xl font-bold mb-2">
+                                Teknik Instalasi Tenaga Listrik (Electrical Power Installation Engineering)
+                            </h4>
+                            <p class="text-slate-300 text-sm mb-5 leading-relaxed">
+                                Validasi praktis atas kemampuan merancang, merakit, menguji, dan mengamankan sistem tenaga listrik industri maupun komersial sesuai standar PUIL &amp; K3.
+                            </p>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="font-medium text-slate-200">Instalasi Penerangan 3-Fasa</span>
+                                    <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold">EXPERT</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                                    <span class="font-medium text-slate-200">Kontrol Motor Listrik Berbasis PLC</span>
+                                    <span class="px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-xs font-bold">EXPERIENCED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prestasi Akademik -->
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-blue-600/10 text-blue-700 font-mono text-xs font-semibold mb-3">
+                                REKAM JEJAK AKADEMIK UNGGUL
+                            </span>
+                            <h4 class="text-xl font-bold text-slate-900 mb-2">
+                                Konsistensi Prestasi dari Vokasi hingga Perguruan Tinggi
+                            </h4>
+                            <p class="text-slate-600 text-sm mb-5 leading-relaxed">
+                                Memadukan fondasi praktik kejuruan yang kuat dengan pendalaman analisis rekayasa tingkat sarjana di bidang Teknik Elektro.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 font-bold text-lg">
+                                    #1
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm sm:text-base">Lulusan Terbaik — SMKN 2 Surabaya (2021–2024)</div>
+                                    <div class="text-xs sm:text-sm text-slate-600">Meraih <strong class="text-slate-900">Peringkat 1 di Kelas</strong> dan <strong class="text-slate-900">Peringkat 2 di Jurusan</strong>.</div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-white border border-slate-200 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-900 text-sm sm:text-base">S1 Teknik Elektro — Universitas Negeri Surabaya</div>
+                                    <div class="text-xs sm:text-sm text-slate-600">2024 – Sekarang &bull; Fokus pada Power Systems, Control &amp; Automation.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- 4. SECTION MATRIKS KEAHLIAN TEKNIS -->
+    <section id="keahlian-teknis" class="py-16 sm:py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Kompetensi Terukur &amp; Pengembangan Berkelanjutan</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        Matriks Keahlian Teknis
+                    </h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        Pemetaan kapabilitas praktis yang sudah siap diterjunkan di industri beserta topik rekayasa lanjutan yang sedang aktif dikembangkan.
+                    </p>
+                </div>
+
+                <!-- Skill Category Filter -->
+                <div class="flex flex-wrap gap-2" id="skill-filters">
+                    <button data-skill-filter="all" class="skill-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 transition">
+                        Semua Bidang
+                    </button>
+                    <button data-skill-filter="power" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Kelistrikan &amp; Daya
+                    </button>
+                    <button data-skill-filter="automation" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Otomasi &amp; Vision
+                    </button>
+                    <button data-skill-filter="control" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Sistem Kontrol &amp; Sinyal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Domain 1: Kelistrikan & Sistem Tenaga -->
+                <div data-skill-domain="power" class="skill-domain-card p-6 sm:p-7 rounded-3xl bg-navy-950 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-bolt-lightning"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-white">Kelistrikan &amp; Sistem Tenaga</h3>
+                                <span class="text-xs font-mono text-slate-400">Power &amp; Industrial Electrical</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Skill Item -->
+                            <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-semibold text-sm text-white">Instalasi Penerangan 3-Fasa</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">EXPERT</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-emerald-400 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Item -->
+                            <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-semibold text-sm text-white">HVAC Control, Backup Power &amp; Troubleshooting</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[11px] font-bold">FIELD PROVEN</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-blue-400 rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Item (Currently Developing) -->
+                            <div class="p-3.5 rounded-2xl bg-slate-900/60 border border-dashed border-amber-500/40">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-semibold text-sm text-amber-200">Grid Synchronization</span>
+                                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-semibold">DEVELOPING</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Analisis kesesuaian tegangan, frekuensi, dan urutan fasa (phase sequence).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domain 2: Otomasi & Computer Vision -->
+                <div data-skill-domain="automation" class="skill-domain-card p-6 sm:p-7 rounded-3xl bg-navy-950 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-white">Otomasi &amp; Machine Vision</h3>
+                                <span class="text-xs font-mono text-slate-400">Industrial Control &amp; 3D Tracking</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Skill Item -->
+                            <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-semibold text-sm text-white">Kontrol Motor Listrik Berbasis PLC</span>
+                                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold">EXPERIENCED</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-cyan-400 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Item -->
+                            <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="font-semibold text-sm text-white">Stereo Vision &amp; OpenCV</span>
+                                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold">APPLIED</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-cyan-400 rounded-full" style="width: 84%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Item -->
+                            <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="font-semibold text-sm text-white">Kalibrasi &amp; Geometri 3D</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[11px] font-bold">APPLIED</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Optical Triangulation &amp; Dynamic Extrinsic Calibration untuk pelacakan objek.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domain 3: Sistem Kontrol & Pemrosesan Sinyal -->
+                <div data-skill-domain="control" class="skill-domain-card p-6 sm:p-7 rounded-3xl bg-navy-950 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-white">Sistem Kontrol &amp; Sinyal</h3>
+                                <span class="text-xs font-mono text-amber-300">Currently Developing (S1 UNESA)</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-3.5 rounded-2xl bg-slate-900/60 border border-dashed border-blue-500/40">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="font-semibold text-sm text-white">Pemodelan Sistem Dinamis</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[10px]">DEVELOPING</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Analisis fungsi alih (<em>Transfer Functions</em>) dan Transformasi Laplace.</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-900/60 border border-dashed border-blue-500/40">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="font-semibold text-sm text-white">Analisis Kestabilan Frekuensi</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[10px]">DEVELOPING</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Evaluasi margin kestabilan menggunakan Plot Bode dan Plot Nyquist.</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-2xl bg-slate-900/60 border border-dashed border-blue-500/40">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="font-semibold text-sm text-white">Pemrosesan Sinyal Digital</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[10px]">DEVELOPING</span>
+                                </div>
+                                <p class="text-xs text-slate-400">Perancangan dan implementasi filter rekursif (<em>IIR Filters</em>).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECTION PENDIDIKAN & PERJALANAN KARIER (TIMELINE BERSIH) -->
+    <section id="rekam-jejak" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+            <div class="inline-flex items-center gap-2 text-blue-600 font-mono text-xs sm:text-sm font-semibold uppercase tracking-wider mb-2">
+                <i class="fa-solid fa-timeline"></i>
+                <span>Kronologi Pendidikan &amp; Pengalaman</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Rekam Jejak &amp; Pendidikan
+            </h2>
+        </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative border-l-2 border-blue-200 ml-4 sm:ml-8 space-y-10">
+            
+            <!-- Item 1: UNESA -->
+            <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 font-mono text-xs font-bold">
+                            2024 – Sekarang
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">Surabaya, Indonesia</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Universitas Negeri Surabaya (UNESA)</h3>
+                    <p class="text-blue-600 font-semibold text-sm mb-2">S1 Teknik Elektro (Bachelor of Electrical Engineering)</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Memperdalam rekayasa sistem tenaga listrik, sinkronisasi jaringan (grid synchronization), sistem kendali modern, pemrosesan sinyal, serta riset aplikasi Machine Vision 3D.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 2: Hotel Santika Jemursari -->
+            <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-amber-500 ring-4 ring-amber-100"></span>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 font-mono text-xs font-bold">
+                            Jan 2023 – Jun 2023
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">Surabaya, Indonesia</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">Hotel Santika Jemursari</h3>
+                    <p class="text-amber-600 font-semibold text-sm mb-2">Electrical Engineer</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Menangani pemeliharaan dan perbaikan sistem kelistrikan gedung (pencahayaan, kontrol HVAC, backup power), respons darurat gangguan listrik, pengawasan proyek kontraktor, serta dokumentasi inspeksi K3.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Item 3: SMKN 2 Surabaya -->
+            <div class="relative pl-8 sm:pl-10">
+                <span class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-emerald-600 ring-4 ring-emerald-100"></span>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-mono text-xs font-bold">
+                            2021 – 2024
+                        </span>
+                        <span class="text-xs font-mono text-slate-500">Surabaya, Indonesia</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900">SMKN 2 Surabaya</h3>
+                    <p class="text-emerald-600 font-semibold text-sm mb-2">Sekolah Menengah Kejuruan — Lulus Peringkat 1 Kelas &amp; Peringkat 2 Jurusan</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Menguasai praktik instalasi tenaga listrik 3-fasa dan otomasi motor listrik berbasis PLC hingga meraih Sertifikat Kompetensi Teknik Instalasi Tenaga Listrik.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 6. SECTION KONTAK & AKSI CEPAT (RECRUITER-FRIENDLY) -->
+    <section id="kontak" class="py-16 sm:py-24 bg-navy-950 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none"></div>
+        
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900/90 backdrop-blur-md rounded-3xl border border-slate-800 p-6 sm:p-10 lg:p-12 shadow-2xl">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-semibold mb-4">
+                        <i class="fa-solid fa-handshake"></i>
+                        TERBUKA UNTUK PELUANG KARIER &amp; MAGANG
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Siap Bergabung dengan Tim Engineering Anda
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base">
+                        Tertarik mendiskusikan posisi <strong>Internship</strong> atau <strong>Entry-Level</strong> di bidang Power System, Industrial Electricity, Instrumentation &amp; Control, atau Automation? Hubungi saya secara langsung dalam satu klik.
+                    </p>
+                </div>
+
+                <!-- Recruiter Quick-Action Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                    <!-- Email Box -->
+                    <div class="p-5 rounded-2xl bg-navy-950 border border-slate-800 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono text-slate-400 uppercase">Email Resmi Akademik</span>
+                                <i class="fa-solid fa-envelope text-blue-400"></i>
+                            </div>
+                            <div class="font-mono text-sm sm:text-base font-semibold text-white break-all select-all" id="email-text">
+                                24050874081@mhs.unesa.ac.id
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="copyToClipboard('24050874081@mhs.unesa.ac.id', 'Alamat Email')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition active:scale-95">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Email</span>
+                            </button>
+                            <a href="mailto:24050874081@mhs.unesa.ac.id?subject=Peluang%20Karier%20Engineering%20-%20Shafrizal%20Haikal%20Aqmal" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold transition">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Kirim Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- WhatsApp / Phone Box -->
+                    <div class="p-5 rounded-2xl bg-navy-950 border border-slate-800 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono text-slate-400 uppercase">Telepon &amp; WhatsApp</span>
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                            </div>
+                            <div class="font-mono text-sm sm:text-base font-semibold text-white select-all" id="phone-text">
+                                +62 881036779223
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="copyToClipboard('+62 881036779223', 'Nomor WhatsApp/Telepon')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition active:scale-95">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Nomor</span>
+                            </button>
+                            <a href="https://wa.me/62881036779223?text=Halo%20Shafrizal,%20saya%20tertarik%20dengan%20profil%20Teknik%20Elektro%20Anda." target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span>Chat WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Footer Info -->
+                <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-cyan-400"></i>
+                        <span>Surabaya, Jawa Timur 60253, Indonesia</span>
+                    </div>
+                    <div>
+                        &copy; <span id="current-year">2026</span> Shafrizal Haikal Aqmal. Dirancang dengan Presisi.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic year
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 2. Proof of Capabilities Filter Tabs
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const proofCards = document.querySelectorAll('.proof-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset button styles
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-blue-600', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    });
+                    // Active style
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-blue-600', 'text-white', 'shadow-sm');
+
+                    const selected = btn.getAttribute('data-filter');
+                    proofCards.forEach(card => {
+                        const cat = card.getAttribute('data-category');
+                        if (selected === 'all' || selected === cat) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+
+                    // Resize canvas if vision card becomes visible
+                    if (selected === 'all' || selected === 'vision') {
+                        resizeStereoCanvas();
+                    }
+                });
+            });
+
+            // 3. Skill Matrix Filter
+            const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillDomainCards = document.querySelectorAll('.skill-domain-card');
+
+            skillFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    skillFilterBtns.forEach(b => {
+                        b.classList.remove('bg-cyan-500', 'text-slate-950');
+                        b.classList.add('bg-slate-800', 'text-slate-300');
+                    });
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+                    btn.classList.add('bg-cyan-500', 'text-slate-950');
+
+                    const domain = btn.getAttribute('data-skill-filter');
+                    skillDomainCards.forEach(card => {
+                        if (domain === 'all' || card.getAttribute('data-skill-domain') === domain) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 4. Interactive Stereo Vision Optical Triangulation Canvas Simulation
+            const canvas = document.getElementById('stereoCanvas');
+            const ctx = canvas.getContext('2d');
+            const readoutX = document.getElementById('readout-x');
+            const readoutZ = document.getElementById('readout-z');
+            const readoutDisp = document.getElementById('readout-disp');
+            const toggleAutoBtn = document.getElementById('toggle-auto-track');
+
+            let width = 0;
+            let height = 0;
+            let autoTrack = true;
+            let targetNorm = { x: 0.5, y: 0.38 }; // Normalized coordinates (0..1)
+            let time = 0;
+
+            function resizeStereoCanvas() {
+                if (!canvas || !canvas.parentElement) return;
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                width = rect.width;
+                height = rect.height;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            window.addEventListener('resize', resizeStereoCanvas);
+            resizeStereoCanvas();
+
+            // Toggle Auto vs Manual tracking
+            if (toggleAutoBtn) {
+                toggleAutoBtn.addEventListener('click', () => {
+                    autoTrack = !autoTrack;
+                    toggleAutoBtn.textContent = autoTrack ? 'Mode: Auto-Track' : 'Mode: Manual Pointer';
+                    toggleAutoBtn.classList.toggle('text-amber-300', autoTrack);
+                    toggleAutoBtn.classList.toggle('text-cyan-300', !autoTrack);
+                });
+            }
+
+            // Mouse & Touch interaction on Canvas
+            function updatePointerPosition(clientX, clientY) {
+                const rect = canvas.getBoundingClientRect();
+                const nx = Math.max(0.12, Math.min(0.88, (clientX - rect.left) / rect.width));
+                const ny = Math.max(0.15, Math.min(0.72, (clientY - rect.top) / rect.height));
+                targetNorm = { x: nx, y: ny };
+                if (autoTrack) {
+                    autoTrack = false;
+                    if (toggleAutoBtn) {
+                        toggleAutoBtn.textContent = 'Mode: Manual Pointer';
+                        toggleAutoBtn.classList.remove('text-amber-300');
+                        toggleAutoBtn.classList.add('text-cyan-300');
+                    }
+                }
+            }
+
+            canvas.addEventListener('mousemove', (e) => {
+                updatePointerPosition(e.clientX, e.clientY);
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    updatePointerPosition(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    updatePointerPosition(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            function drawStereoSimulation() {
+                if (!width || !height) {
+                    requestAnimationFrame(drawStereoSimulation);
+                    return;
+                }
+
+                ctx.clearRect(0, 0, width, height);
+
+                // Update target in Auto-Track mode
+                if (autoTrack) {
+                    time += 0.025;
+                    targetNorm.x = 0.5 + Math.sin(time) * 0.28;
+                    targetNorm.y = 0.36 + Math.cos(time * 1.3) * 0.16;
+                }
+
+                // Draw Subtle Radar Grid
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+                ctx.lineWidth = 1;
+                const step = 28;
+                for (let x = 0; x < width; x += step) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+                for (let y = 0; y < height; y += step) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+
+                // Stereo Camera Baseline Positions (Bottom)
+                const baselineY = height - 28;
+                const camLeftX = width * 0.32;
+                const camRightX = width * 0.68;
+
+                // Target 3D Object Position
+                const objX = targetNorm.x * width;
+                const objY = targetNorm.y * height;
+
+                // Draw Baseline & Extrinsic Calibration Line
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(camLeftX, baselineY);
+                ctx.lineTo(camRightX, baselineY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#64748B';
+                ctx.font = '10px "JetBrains Mono", monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('Baseline (B) - Extrinsic Calibrated', width / 2, baselineY + 18);
+
+                // Draw Optical Rays (Triangulation Lines)
+                const gradLeft = ctx.createLinearGradient(camLeftX, baselineY, objX, objY);
+                gradLeft.addColorStop(0, 'rgba(37, 99, 235, 0.9)');
+                gradLeft.addColorStop(1, 'rgba(6, 182, 212, 0.9)');
+
+                ctx.strokeStyle = gradLeft;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(camLeftX, baselineY);
+                ctx.lineTo(objX, objY);
+                ctx.stroke();
+
+                const gradRight = ctx.createLinearGradient(camRightX, baselineY, objX, objY);
+                gradRight.addColorStop(0, 'rgba(245, 158, 11, 0.9)');
+                gradRight.addColorStop(1, 'rgba(6, 182, 212, 0.9)');
+
+                ctx.strokeStyle = gradRight;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(camRightX, baselineY);
+                ctx.lineTo(objX, objY);
+                ctx.stroke();
+
+                // Draw Depth Perpendicular Line (Z)
+                ctx.strokeStyle = 'rgba(6, 182, 212, 0.35)';
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(objX, objY);
+                ctx.lineTo(objX, baselineY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Draw Left Camera Node
+                ctx.fillStyle = '#2563EB';
+                ctx.beginPath();
+                ctx.roundRect(camLeftX - 14, baselineY - 8, 28, 16, 4);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText('CAM L', camLeftX, baselineY - 13);
+
+                // Draw Right Camera Node
+                ctx.fillStyle = '#F59E0B';
+                ctx.beginPath();
+                ctx.roundRect(camRightX - 14, baselineY - 8, 28, 16, 4);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillText('CAM R', camRightX, baselineY - 13);
+
+                // Draw Tracked 3D Object Bounding Box & Crosshair
+                ctx.strokeStyle = '#06B6D4';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(objX - 16, objY - 16, 32, 32);
+
+                ctx.fillStyle = 'rgba(6, 182, 212, 0.25)';
+                ctx.beginPath();
+                ctx.arc(objX, objY, 7, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#22D3EE';
+                ctx.beginPath();
+                ctx.arc(objX, objY, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Calculate Simulated Real-Time Telemetry Values
+                const lateralCm = ((targetNorm.x - 0.5) * 160).toFixed(1);
+                const depthCm = Math.max(35, ((1 - targetNorm.y) * 220)).toFixed(1);
+                const disparityPx = ((220 / parseFloat(depthCm)) * 28).toFixed(1);
+
+                ctx.fillStyle = '#22D3EE';
+                ctx.textAlign = 'left';
+                ctx.fillText(`OBJ_3D [${lateralCm > 0 ? '+' : ''}${lateralCm}, ${depthCm}]`, objX + 20, objY + 4);
+
+                if (readoutX) readoutX.textContent = `${lateralCm > 0 ? '+' : ''}${lateralCm} cm`;
+                if (readoutZ) readoutZ.textContent = `${depthCm} cm`;
+                if (readoutDisp) readoutDisp.textContent = `${disparityPx} px`;
+
+                requestAnimationFrame(drawStereoSimulation);
+            }
+
+            requestAnimationFrame(drawStereoSimulation);
+        });
+
+        // 5. One-Click Copy Function with Safe Fallback & Custom Toast Notification
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            let success = false;
+            try {
+                success = document.execCommand('copy');
+            } catch (err) {
+                success = false;
+            }
+            document.body.removeChild(tempInput);
+
+            if (success) {
+                showToast(`${label} berhasil disalin: ${text}`);
+            } else {
+                showToast(`Silakan salin manual: ${text}`);
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 border border-cyan-500/40 text-white text-xs sm:text-sm font-medium shadow-2xl transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger entrance animation
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
